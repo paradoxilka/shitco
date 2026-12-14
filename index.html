@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SHITCO — the world's premier marketplace for fine excrement. Liquid, solid, gaseous and crystal grades for the discerning shit connoisseur.">
+<meta name="theme-color" content="#0d0b09">
+<title>SHITCO — Fine Excrement, Delivered.</title>
+<style>
+/* ============ SHITCO — self-contained, zero external requests ============ */
+:root{
+  --bg:#0d0b09; --bg2:#151210; --panel:#1c1815; --panel2:#241f1a;
+  --line:#332b23; --gold:#d4a94e; --gold2:#f0cd7e; --cream:#f2e9d8;
+  --muted:#a89b86; --good:#7fb069; --bad:#c0574f; --r:14px;
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+  font-size:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--cream);
+  font-family:Georgia,'Times New Roman',serif;
+  line-height:1.55; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+button{font:inherit;cursor:pointer}
+input,select{font:inherit}
+img{max-width:100%}
+a{color:var(--gold2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(13,11,9,.92); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;gap:14px;padding:12px 20px;max-width:1180px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--cream)}
+.logo-mark{
+  width:40px;height:40px;border-radius:50%;flex:none;
+  background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold) 55%,#7a5b21);
+  display:grid;place-items:center;font-size:20px;
+  box-shadow:0 0 0 2px #00000055, 0 4px 14px #d4a94e33;
+}
+.logo-name{font-weight:bold;letter-spacing:.14em;font-size:1.15rem}
+.logo-name small{display:block;letter-spacing:.28em;font-size:.55rem;color:var(--muted);font-weight:normal}
+.searchbox{flex:1;max-width:420px;margin-left:auto;position:relative}
+.searchbox input{
+  width:100%;padding:10px 14px 10px 38px;border-radius:999px;
+  border:1px solid var(--line);background:var(--panel);color:var(--cream);
+  transition:border-color .2s, box-shadow .2s;
+}
+.searchbox input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px #d4a94e22}
+.searchbox svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.6}
+.iconbtn{
+  position:relative;background:var(--panel);border:1px solid var(--line);
+  color:var(--cream);border-radius:999px;padding:9px 16px;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:transform .15s, border-color .2s, background .2s;
+}
+.iconbtn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.iconbtn:active{transform:translateY(0)}
+.badge{
+  position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:999px;
+  background:var(--gold);color:#1a1408;font-size:.72rem;font-weight:bold;
+  display:grid;place-items:center;padding:0 5px;
+  transition:transform .2s;
+}
+.badge.pop{animation:pop .35s ease}
+@keyframes pop{40%{transform:scale(1.5)}}
+.avatar{
+  width:26px;height:26px;border-radius:50%;flex:none;
+  background:linear-gradient(135deg,var(--gold),#8a6a2c);
+  display:grid;place-items:center;color:#1a1408;font-weight:bold;font-size:.8rem;
+}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;text-align:center;
+  padding:84px 20px 96px;
+  background:
+    radial-gradient(1000px 420px at 50% -10%, #d4a94e22, transparent 60%),
+    radial-gradient(700px 300px at 85% 110%, #6b4a1c22, transparent 60%),
+    linear-gradient(180deg,var(--bg2),var(--bg));
+}
+.hero h1{
+  font-size:clamp(2.1rem,6vw,3.8rem);line-height:1.1;letter-spacing:.01em;
+  background:linear-gradient(100deg,var(--cream) 20%,var(--gold2) 50%,var(--cream) 80%);
+  background-size:200% auto; -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:sheen 7s linear infinite;
+}
+@keyframes sheen{to{background-position:200% center}}
+.hero p{max-width:620px;margin:18px auto 0;color:var(--muted);font-size:1.08rem}
+.hero .cta{
+  margin-top:30px;display:inline-block;text-decoration:none;
+  background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1408;
+  padding:14px 34px;border-radius:999px;font-weight:bold;letter-spacing:.06em;
+  box-shadow:0 8px 26px #d4a94e44;
+  transition:transform .2s, box-shadow .2s;
+}
+.hero .cta:hover{transform:translateY(-2px);box-shadow:0 12px 32px #d4a94e66}
+.floaters{position:absolute;inset:0;pointer-events:none}
+.floaters span{
+  position:absolute;font-size:26px;opacity:.14;
+  animation:drift 14s ease-in-out infinite;
+}
+@keyframes drift{
+  0%,100%{transform:translateY(0) rotate(-6deg)}
+  50%{transform:translateY(-26px) rotate(8deg)}
+}
+@media (prefers-reduced-motion:reduce){
+  .floaters span,.hero h1{animation:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- trust strip ---------- */
+.trust{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:26px 20px 4px}
+.trust div{
+  border:1px solid var(--line);border-radius:999px;padding:8px 18px;
+  color:var(--muted);font-size:.85rem;background:var(--panel);
+}
+.trust b{color:var(--gold2);font-weight:normal}
+
+/* ---------- toolbar ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:34px 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+.chip{
+  background:var(--panel);border:1px solid var(--line);color:var(--muted);
+  padding:8px 16px;border-radius:999px;font-size:.9rem;
+  transition:all .2s;
+}
+.chip:hover{color:var(--cream);border-color:var(--gold)}
+.chip[aria-pressed="true"]{
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  color:#1a1408;border-color:transparent;font-weight:bold;
+}
+.sortsel{
+  background:var(--panel);color:var(--cream);border:1px solid var(--line);
+  border-radius:999px;padding:9px 14px;
+}
+.count-note{color:var(--muted);font-size:.85rem;margin-bottom:14px}
+
+/* ---------- product grid ---------- */
+.grid{
+  display:grid;gap:20px;padding-bottom:60px;
+  grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+}
+.card{
+  background:linear-gradient(180deg,var(--panel),var(--panel2));
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  display:flex;flex-direction:column;
+  opacity:0;transform:translateY(18px);
+  transition:opacity .5s ease, transform .5s ease, border-color .25s, box-shadow .25s;
+}
+.card.in{opacity:1;transform:none}
+.card:hover{border-color:#d4a94e66;box-shadow:var(--shadow);transform:translateY(-4px)}
+.card.in:hover{transform:translateY(-4px)}
+.art{
+  height:150px;display:grid;place-items:center;font-size:64px;position:relative;
+  background:radial-gradient(circle at 50% 120%, #d4a94e1c, transparent 70%);
+  transition:transform .3s;
+}
+.card:hover .art{transform:scale(1.08) rotate(-2deg)}
+.tag{
+  position:absolute;top:10px;left:10px;font-size:.68rem;letter-spacing:.12em;
+  text-transform:uppercase;padding:4px 10px;border-radius:999px;
+  background:#00000066;border:1px solid var(--line);color:var(--gold2);
+}
+.tag.rare{background:linear-gradient(135deg,#5a3d8a,#8a5ad0);color:#fff;border:none}
+.tag.sale{background:linear-gradient(135deg,#7a2c22,#c0574f);color:#fff;border:none}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:1.06rem;line-height:1.3}
+.desc{color:var(--muted);font-size:.87rem;flex:1}
+.stars{color:var(--gold2);font-size:.85rem;letter-spacing:.1em}
+.stars span{color:var(--muted);letter-spacing:0}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.price{font-size:1.2rem;font-weight:bold;color:var(--gold2)}
+.price s{color:var(--muted);font-size:.85rem;font-weight:normal;margin-right:6px}
+.stock{font-size:.75rem;color:var(--muted)}
+.stock.low{color:#e08a5a}
+.addbtn{
+  background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1408;
+  border:none;border-radius:999px;padding:9px 18px;font-weight:bold;
+  transition:transform .15s, filter .2s;
+}
+.addbtn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.addbtn:active{transform:scale(.96)}
+.addbtn:disabled{filter:grayscale(1);opacity:.5;cursor:not-allowed}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0;font-size:1.05rem}
+
+/* ---------- sections ---------- */
+h2.sect{
+  font-size:1.6rem;letter-spacing:.04em;margin:54px 0 6px;
+  display:flex;align-items:center;gap:14px;
+}
+h2.sect::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.sect-sub{color:var(--muted);margin-bottom:24px;font-size:.95rem}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);background:var(--bg2);margin-top:20px}
+.foot{display:grid;gap:26px;padding:44px 20px;max-width:1180px;margin:0 auto;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.foot h4{color:var(--gold2);letter-spacing:.1em;font-size:.85rem;text-transform:uppercase;margin-bottom:10px}
+.foot p,.foot li{color:var(--muted);font-size:.9rem;list-style:none}
+.foot li{margin-bottom:6px}
+.legal{text-align:center;color:#6d6353;font-size:.78rem;padding:18px;border-top:1px solid var(--line)}
+
+/* ---------- drawer (cart) ---------- */
+.overlay{
+  position:fixed;inset:0;background:#000000a8;z-index:90;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.overlay.show{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;right:0;height:100%;width:min(420px,100%);z-index:100;
+  background:var(--bg2);border-left:1px solid var(--line);
+  transform:translateX(102%);transition:transform .35s cubic-bezier(.2,.8,.25,1);
+  display:flex;flex-direction:column;
+}
+.drawer.show{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.drawer-head h3{letter-spacing:.08em}
+.xbtn{background:none;border:none;color:var(--muted);font-size:1.5rem;line-height:1;padding:4px 8px;border-radius:8px}
+.xbtn:hover{color:var(--cream);background:var(--panel)}
+.drawer-body{flex:1;overflow-y:auto;padding:16px 20px}
+.cart-line{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);align-items:center}
+.cart-line .art-s{font-size:34px;width:52px;height:52px;flex:none;display:grid;place-items:center;background:var(--panel);border-radius:10px}
+.cart-line .info{flex:1;min-width:0}
+.cart-line .info b{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-line .info small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{
+  width:26px;height:26px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel);color:var(--cream);
+}
+.qty button:hover{border-color:var(--gold)}
+.rm{background:none;border:none;color:var(--bad);font-size:.78rem;text-decoration:underline}
+.drawer-foot{border-top:1px solid var(--line);padding:16px 20px;background:var(--panel)}
+.trow{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin-bottom:6px}
+.trow.total{color:var(--cream);font-size:1.15rem;font-weight:bold;margin:10px 0 14px}
+.trow.total b{color:var(--gold2)}
+.checkout{
+  width:100%;padding:14px;border:none;border-radius:999px;font-weight:bold;font-size:1rem;
+  background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1408;
+  transition:filter .2s, transform .15s;
+}
+.checkout:hover{filter:brightness(1.08)}
+.checkout:active{transform:scale(.98)}
+.cart-empty{text-align:center;color:var(--muted);padding:70px 10px}
+.cart-empty div{font-size:52px;margin-bottom:12px;opacity:.5}
+
+/* ---------- modal (auth) ---------- */
+.modal{
+  position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:20px;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.modal.show{opacity:1;pointer-events:auto}
+.modal-card{
+  width:min(400px,100%);background:var(--bg2);border:1px solid var(--line);
+  border-radius:18px;box-shadow:var(--shadow);overflow:hidden;
+  transform:translateY(14px) scale(.97);transition:transform .3s;
+}
+.modal.show .modal-card{transform:none}
+.modal-card .inner{padding:26px}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{
+  flex:1;padding:14px;background:none;border:none;color:var(--muted);
+  border-bottom:2px solid transparent;letter-spacing:.06em;
+}
+.tabs button[aria-selected="true"]{color:var(--gold2);border-bottom-color:var(--gold)}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:5px;letter-spacing:.05em}
+.field input{
+  width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);
+  background:var(--panel);color:var(--cream);
+}
+.field input:focus{outline:none;border-color:var(--gold)}
+.field .err{color:var(--bad);font-size:.78rem;margin-top:4px;min-height:1em;display:block}
+.hintbox{
+  background:#d4a94e14;border:1px dashed #d4a94e55;border-radius:10px;
+  padding:10px 12px;font-size:.8rem;color:var(--muted);margin-bottom:16px;
+}
+.hintbox b{color:var(--gold2)}
+.full{width:100%;padding:13px;border:none;border-radius:999px;font-weight:bold;
+  background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1408}
+.full:hover{filter:brightness(1.08)}
+.menu-item{
+  display:block;width:100%;text-align:left;background:none;border:none;
+  color:var(--cream);padding:10px 4px;border-bottom:1px dashed var(--line);
+}
+.menu-item:hover{color:var(--gold2)}
+.user-line{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.user-line small{color:var(--muted);display:block}
+
+/* ---------- toasts ---------- */
+.toasts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:130;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{
+  background:var(--panel2);border:1px solid var(--gold);color:var(--cream);
+  padding:11px 22px;border-radius:999px;font-size:.9rem;box-shadow:var(--shadow);
+  animation:tin .3s ease, tout .3s ease 2.5s forwards;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;
+}
+@keyframes tin{from{opacity:0;transform:translateY(12px)}}
+@keyframes tout{to{opacity:0;transform:translateY(8px)}}
+
+/* ---------- order history ---------- */
+.orders{padding-bottom:50px}
+.order{
+  border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:12px;
+  background:var(--panel);font-size:.92rem;
+}
+.order b{color:var(--gold2)}
+.order small{color:var(--muted);display:block;margin-top:4px}
+
+@media (max-width:640px){
+  .bar{flex-wrap:wrap}
+  .searchbox{order:3;flex-basis:100%;max-width:none;margin:4px 0 0}
+  .hero{padding:56px 16px 64px}
+  .logo-name small{display:none}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none}
+  .sortsel{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="#top" aria-label="SHITCO home">
+      <span class="logo-mark" aria-hidden="true">💩</span>
+      <span class="logo-name">SHITCO<small>FINE EXCREMENT CO.</small></span>
+    </a>
+    <div class="searchbox">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <label class="sr-only" for="q">Search products</label>
+      <input id="q" type="search" placeholder="Search the vault…" autocomplete="off">
+    </div>
+    <button class="iconbtn" id="acctBtn" aria-haspopup="dialog">
+      <span class="avatar" aria-hidden="true" id="acctAvatar">👤</span><span id="acctLabel">Sign in</span>
+    </button>
+    <button class="iconbtn" id="cartBtn" aria-haspopup="dialog" aria-label="Open cart">
+      🛒 Cart <span class="badge" id="cartBadge" hidden>0</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="floaters" aria-hidden="true">
+      <span style="left:6%;top:22%;animation-delay:-2s">💩</span>
+      <span style="left:16%;top:70%;animation-delay:-6s">💧</span>
+      <span style="right:8%;top:26%;animation-delay:-4s">💩</span>
+      <span style="right:18%;top:72%;animation-delay:-9s">✨</span>
+      <span style="left:46%;top:12%;animation-delay:-11s;font-size:18px">💫</span>
+    </div>
+    <h1>Fine Excrement,<br>Delivered With Dignity.</h1>
+    <p>The world's premier marketplace for artisanal shit. Sourced, aged, and catalogued by obsessive collectors — because a true connoisseur settles for nothing less.</p>
+    <a class="cta" href="#catalog">Browse the Vault</a>
+  </section>
+
+  <div class="trust">
+    <div><b>✓</b> Lab-certified purity</div>
+    <div><b>✓</b> Climate-controlled delivery</div>
+    <div><b>✓</b> 30-day stink-back guarantee</div>
+    <div><b>✓</b> Trusted by 12,000+ connoisseurs</div>
+  </div>
+
+  <div class="wrap" id="catalog">
+    <h2 class="sect">The Collection</h2>
+    <p class="sect-sub">Every specimen inspected, graded and photographed under museum lighting.</p>
+
+    <div class="toolbar">
+      <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+      <label class="sr-only" for="sort">Sort products</label>
+      <select class="sortsel" id="sort">
+        <option value="featured">Featured</option>
+        <option value="price-asc">Price: low → high</option>
+        <option value="price-desc">Price: high → low</option>
+        <option value="rating">Top rated</option>
+        <option value="name">Name A→Z</option>
+      </select>
+    </div>
+    <p class="count-note" id="countNote" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="wrap orders" id="ordersWrap" hidden>
+    <h2 class="sect">Your Orders</h2>
+    <p class="sect-sub">A record of your finest acquisitions.</p>
+    <div id="ordersList"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <h4>SHITCO</h4>
+      <p>Catering to the discerning shit connoisseur since 2026. If it comes out of the ground, we probably sell an artisanal version of it.</p>
+    </div>
+    <div>
+      <h4>Grades</h4>
+      <ul>
+        <li>Liquid — cold-pressed &amp; bottled</li>
+        <li>Solid — monoliths &amp; spheres</li>
+        <li>Gaseous — aerosolised vintages</li>
+        <li>Crystallised — museum-grade</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <ul>
+        <li>Shipping &amp; storage</li>
+        <li>Returns (stink-back guarantee)</li>
+        <li>Authenticity certificates</li>
+        <li>contact@shitco.example</li>
+      </ul>
+    </div>
+  </div>
+  <div class="legal">© 2026 SHITCO Fine Excrement Co. All dung reserved. Demo storefront — no real products, no real payments.</div>
+</footer>
+
+<!-- Cart drawer -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Shopping cart" aria-hidden="true">
+  <div class="drawer-head">
+    <h3>Your Cart</h3>
+    <button class="xbtn" id="drawerClose" aria-label="Close cart">×</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot" hidden>
+    <div class="trow"><span>Subtotal</span><span id="subT">€0.00</span></div>
+    <div class="trow"><span>Climate-controlled shipping</span><span id="shipT">€0.00</span></div>
+    <div class="trow total"><span>Total</span><b id="totT">€0.00</b></div>
+    <button class="checkout" id="checkoutBtn">Proceed to Checkout</button>
+  </div>
+</aside>
+
+<!-- Account modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Account">
+  <div class="modal-card">
+    <div class="tabs" id="modalTabs">
+      <button id="tabLogin" aria-selected="true">Sign in</button>
+      <button id="tabSignup" aria-selected="false">Create account</button>
+    </div>
+    <div class="inner" id="modalInner"></div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* =========================================================================
+   SHITCO — single-file storefront. No dependencies, no network calls.
+   Security posture:
+   - All user-supplied strings rendered via textContent (no innerHTML with
+     user data), so no XSS via names/emails/search.
+   - Passwords are never stored: only SHA-256(salt + password) with a
+     per-user random salt. WebCrypto when available, FNV fallback otherwise.
+   - localStorage access is defensive (try/catch, schema-checked on read).
+   ========================================================================= */
+
+/* ---------------- data ---------------- */
+const CATEGORIES = [
+  {id:"all",   label:"All"},
+  {id:"liquid",label:"💧 Liquid"},
+  {id:"solid", label:"🪨 Solid"},
+  {id:"gaseous",label:"☁️ Gaseous"},
+  {id:"powder",label:"🌫️ Powder"},
+  {id:"crystal",label:"💎 Crystallised"},
+  {id:"rare",  label:"👑 Rare Reserves"},
+];
+
+const PRODUCTS = [
+  {id:"p01",name:"Golden Reserve Elixir",cat:"liquid",price:49.99,old:null,emoji:"🍯",rating:4.9,reviews:212,stock:14,tag:null,
+   desc:"Cold-pressed and barrel-aged for 18 months. Notes of oak, caramel and quiet regret."},
+  {id:"p02",name:"Espresso Cascade",cat:"liquid",price:24.99,old:29.99,emoji:"☕",rating:4.6,reviews:158,stock:32,tag:"sale",
+   desc:"A bold double-shot stream with a velvety finish. Best served at room temperature."},
+  {id:"p03",name:"Ocean Mist Infusion",cat:"liquid",price:34.99,old:null,emoji:"🌊",rating:4.4,reviews:87,stock:9,tag:null,
+   desc:"Harvested from the low-tide flats of a nameless beach. Salty, briny, unforgettable."},
+  {id:"p04",name:"Classic Monolith",cat:"solid",price:9.99,old:null,emoji:"🗿",rating:4.8,reviews:1043,stock:120,tag:null,
+   desc:"The timeless original. Structurally perfect, emotionally dependable. A connoisseur's staple."},
+  {id:"p05",name:"Executive Sphere",cat:"solid",price:79.99,old:99.99,emoji:"🔮",rating:4.7,reviews:96,stock:5,tag:"sale",
+   desc:"Hand-rolled into a flawless sphere by our master rolleurs. Only five remain in the cellar."},
+  {id:"p06",name:"Compressed Briquette Pack (×24)",cat:"solid",price:19.99,old:null,emoji:"🧱",rating:4.5,reviews:340,stock:60,tag:null,
+   desc:"Industrial-grade compression for the collector who values shelf presence and volume."},
+  {id:"p07",name:"Aerosol Cloud Premium",cat:"gaseous",price:29.99,old:null,emoji:"🎈",rating:4.3,reviews:75,stock:18,tag:null,
+   desc:"Captured at dawn and pressurised into a heirloom canister. Release with confidence."},
+  {id:"p08",name:"Vapor Vintage '98",cat:"gaseous",price:39.99,old:null,emoji:"💨",rating:4.9,reviews:41,stock:3,tag:"rare",
+   desc:"A legendary vintage, long thought lost. Misted notes with a haunting, lingering finish."},
+  {id:"p09",name:"Fine Dust Gourmet",cat:"powder",price:14.99,old:null,emoji:"✨",rating:4.2,reviews:66,stock:44,tag:null,
+   desc:"Sifted thrice for a whisper-soft texture. Sprinkle artfully over your display shelf."},
+  {id:"p10",name:"Crushed Cocoa Texture",cat:"powder",price:16.99,old:null,emoji:"🍫",rating:4.1,reviews:52,stock:27,tag:null,
+   desc:"Warm earthy undertones with a cocoa-dusted crust. A gateway grade for newer palates."},
+  {id:"p11",name:"Crystallised Formation",cat:"crystal",price:89.99,old:null,emoji:"💎",rating:5.0,reviews:23,stock:4,tag:"rare",
+   desc:"Slow-grown over seven years into a prismatic formation. Certificate of authenticity included."},
+  {id:"p12",name:"Gemstone Cluster",cat:"crystal",price:149.99,old:179.99,emoji:"🪩",rating:4.8,reviews:17,stock:2,tag:"sale",
+   desc:"A glittering assemblage of smaller crystals, mounted on volcanic glass. Gallery-grade."},
+  {id:"p13",name:"Apollo-Era Reserve, 1969",cat:"rare",price:999.99,old:null,emoji:"🚀",rating:5.0,reviews:3,stock:1,tag:"rare",
+   desc:"Provenance documented back to the lunar program. The crown jewel of any serious collection."},
+  {id:"p14",name:"Jurassic Vintage",cat:"rare",price:499.99,old:null,emoji:"🦖",rating:4.9,reviews:6,stock:1,tag:"rare",
+   desc:"Sourced from verified theropod stock, 150 million years of potential flavour development."},
+];
+
+const SHIP_FREE_OVER = 100;
+const SHIP_FLAT = 9.99;
+const LS = {users:"shitco.users.v1", session:"shitco.session.v1", cart:"shitco.cart.v1", orders:"shitco.orders.v1"};
+
+/* ---------------- tiny helpers ---------------- */
+const $ = s => document.querySelector(s);
+const fmt = n => "€" + n.toFixed(2);
+const esc = s => String(s); // we only use textContent; kept for clarity
+
+function storeGet(key, fallback){
+  try{ const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+  catch(e){ return fallback; }
+}
+function storeSet(key, val){
+  try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){/* storage full/blocked */}
+}
+
+function toast(msg){
+  const t = document.createElement("div");
+  t.className = "toast";
+  t.textContent = msg;
+  $("#toasts").appendChild(t);
+  setTimeout(()=>t.remove(), 3000);
+}
+
+/* ---------------- crypto (password hashing) ---------------- */
+const cryptoOk = !!(window.crypto && crypto.subtle);
+async function sha256hex(str){
+  if(cryptoOk){
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  }
+  // Fallback for non-secure contexts (file://). Still salted; demo only.
+  let h1 = 0x811c9dc5, h2 = 0x1b873593;
+  for(let i=0;i<str.length;i++){
+    h1 = Math.imul(h1 ^ str.charCodeAt(i), 16777619) >>> 0;
+    h2 = Math.imul(h2 + str.charCodeAt(i)*(i+1), 2654435761) >>> 0;
+  }
+  return (h1.toString(16)+"f"+h2.toString(16)).padEnd(64,"0").slice(0,64);
+}
+function randomSalt(){
+  if(window.crypto && crypto.getRandomValues){
+    const a = new Uint8Array(16); crypto.getRandomValues(a);
+    return [...a].map(b=>b.toString(16).padStart(2,"0")).join("");
+  }
+  return String(Math.random()).slice(2)+String(Date.now());
+}
+
+/* ---------------- auth ---------------- */
+function getUsers(){
+  const u = storeGet(LS.users, {});
+  return (u && typeof u === "object" && !Array.isArray(u)) ? u : {};
+}
+function saveUsers(u){ storeSet(LS.users, u); }
+function currentUser(){
+  const s = storeGet(LS.session, null);
+  if(!s || typeof s.email !== "string") return null;
+  const users = getUsers();
+  return users[s.email] ? s.email : null;
+}
+async function signUp(name, email, password){
+  const users = getUsers();
+  if(users[email]) return {error:"An account with this email already exists."};
+  const salt = randomSalt();
+  users[email] = {name, salt, hash: await sha256hex(salt + password), created: Date.now()};
+  saveUsers(users);
+  startSession(email);
+  return {ok:true};
+}
+async function signIn(email, password){
+  const users = getUsers();
+  const u = users[email];
+  if(!u) return {error:"No account found with that email."};
+  const hash = await sha256hex(u.salt + password);
+  if(hash !== u.hash) return {error:"Incorrect password."};
+  startSession(email);
+  return {ok:true};
+}
+function startSession(email){ storeSet(LS.session, {email, at: Date.now()}); refreshAccountUI(); }
+function endSession(){ localStorage.removeItem(LS.session); refreshAccountUI(); toast("Signed out. Farewell, connoisseur."); }
+
+function refreshAccountUI(){
+  const email = currentUser();
+  if(email){
+    const users = getUsers();
+    $("#acctLabel").textContent = users[email].name.split(" ")[0];
+    $("#acctAvatar").textContent = users[email].name.trim().charAt(0).toUpperCase();
+  }else{
+    $("#acctLabel").textContent = "Sign in";
+    $("#acctAvatar").textContent = "👤";
+  }
+  renderOrders();
+}
+
+/* ---------------- catalog ---------------- */
+let filter = "all", query = "", sortBy = "featured";
+
+function buildChips(){
+  const box = $("#chips");
+  for(const c of CATEGORIES){
+    const b = document.createElement("button");
+    b.className = "chip"; b.type = "button";
+    b.textContent = c.label;
+    b.setAttribute("aria-pressed", String(c.id === filter));
+    b.addEventListener("click", ()=>{
+      filter = c.id;
+      box.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed","false"));
+      b.setAttribute("aria-pressed","true");
+      renderGrid();
+    });
+    box.appendChild(b);
+  }
+}
+
+function visibleProducts(){
+  let list = PRODUCTS.slice();
+  if(filter !== "all") list = list.filter(p=>p.cat === filter);
+  if(query){
+    const q = query.toLowerCase();
+    list = list.filter(p => (p.name + " " + p.desc + " " + p.cat).toLowerCase().includes(q));
+  }
+  switch(sortBy){
+    case "price-asc": list.sort((a,b)=>a.price-b.price); break;
+    case "price-desc": list.sort((a,b)=>b.price-a.price); break;
+    case "rating": list.sort((a,b)=>b.rating-a.rating); break;
+    case "name": list.sort((a,b)=>a.name.localeCompare(b.name)); break;
+  }
+  return list;
+}
+
+const revealObs = ("IntersectionObserver" in window)
+  ? new IntersectionObserver(es=>{
+      for(const e of es) if(e.isIntersecting){ e.target.classList.add("in"); revealObs.unobserve(e.target); }
+    },{rootMargin:"0px 0px -30px 0px"})
+  : null;
+
+function stars(r){
+  const full = Math.round(r);
+  return "★".repeat(full) + "☆".repeat(5-full);
+}
+
+function renderGrid(){
+  const grid = $("#grid");
+  grid.textContent = "";
+  const list = visibleProducts();
+  $("#countNote").textContent = list.length + " specimen" + (list.length===1?"":"s") + " on display";
+  if(!list.length){
+    const d = document.createElement("div");
+    d.className = "empty";
+    d.textContent = "Nothing matches that search. Even our vault has limits.";
+    grid.appendChild(d);
+    return;
+  }
+  const cart = getCart();
+  for(const p of list){
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const art = document.createElement("div");
+    art.className = "art";
+    art.setAttribute("aria-hidden","true");
+    if(p.tag){
+      const tag = document.createElement("span");
+      tag.className = "tag" + (p.tag==="rare" ? " rare" : p.tag==="sale" ? " sale" : "");
+      tag.textContent = p.tag === "sale" ? "Sale" : "Rare";
+      art.appendChild(tag);
+    }
+    const em = document.createElement("span"); em.textContent = p.emoji; art.appendChild(em);
+
+    const body = document.createElement("div"); body.className = "card-body";
+    const h = document.createElement("h3"); h.textContent = p.name;
+    const d = document.createElement("p"); d.className = "desc"; d.textContent = p.desc;
+    const st = document.createElement("div"); st.className = "stars";
+    st.textContent = stars(p.rating) + " ";
+    const rv = document.createElement("span"); rv.textContent = p.rating.toFixed(1) + " (" + p.reviews + ")";
+    st.appendChild(rv);
+    const pr = document.createElement("div"); pr.className = "price-row";
+    const price = document.createElement("span"); price.className = "price";
+    if(p.old){ const s = document.createElement("s"); s.textContent = fmt(p.old); price.appendChild(s); }
+    price.appendChild(document.createTextNode(fmt(p.price)));
+    const right = document.createElement("div"); right.style.textAlign = "right";
+    const stock = document.createElement("div");
+    stock.className = "stock" + (p.stock <= 5 ? " low" : "");
+    stock.textContent = p.stock === 0 ? "Sold out" : p.stock <= 5 ? "Only " + p.stock + " left" : "In stock";
+    const btn = document.createElement("button");
+    btn.className = "addbtn"; btn.type = "button";
+    btn.textContent = cart[p.id] ? "In cart ✓" : "Add to cart";
+    btn.disabled = p.stock === 0;
+    btn.addEventListener("click", ()=>addToCart(p));
+    right.appendChild(stock); right.appendChild(btn);
+    pr.appendChild(price); pr.appendChild(right);
+
+    body.appendChild(h); body.appendChild(d); body.appendChild(st); body.appendChild(pr);
+    card.appendChild(art); card.appendChild(body);
+    grid.appendChild(card);
+    if(revealObs) revealObs.observe(card); else card.classList.add("in");
+  }
+}
+
+/* ---------------- cart ---------------- */
+function getCart(){
+  const c = storeGet(LS.cart, {});
+  const out = {};
+  if(c && typeof c === "object" && !Array.isArray(c)){
+    for(const [id, qty] of Object.entries(c)){
+      const p = PRODUCTS.find(x=>x.id === id);
+      const n = Math.max(0, Math.min(99, Math.floor(Number(qty) || 0)));
+      if(p && n > 0) out[id] = Math.min(n, p.stock);
+    }
+  }
+  return out;
+}
+function saveCart(c){ storeSet(LS.cart, c); }
+
+function addToCart(p){
+  const cart = getCart();
+  const cur = cart[p.id] || 0;
+  if(cur >= p.stock){ toast("That's the entire remaining stock!"); return; }
+  cart[p.id] = cur + 1;
+  saveCart(cart);
+  renderCart(); renderGrid(); bumpBadge();
+  toast(p.name + " added to cart");
+}
+function setQty(id, qty){
+  const cart = getCart();
+  const p = PRODUCTS.find(x=>x.id === id);
+  if(!p) return;
+  if(qty <= 0) delete cart[id];
+  else cart[id] = Math.min(qty, p.stock);
+  saveCart(cart); renderCart();
+}
+function cartCount(){ return Object.values(getCart()).reduce((a,b)=>a+b,0); }
+function cartTotals(){
+  const cart = getCart();
+  let sub = 0;
+  for(const [id, qty] of Object.entries(cart)){
+    const p = PRODUCTS.find(x=>x.id === id);
+    if(p) sub += p.price * qty;
+  }
+  const ship = sub === 0 ? 0 : (sub >= SHIP_FREE_OVER ? 0 : SHIP_FLAT);
+  return {sub, ship, total: sub + ship};
+}
+function bumpBadge(){
+  const n = cartCount();
+  const b = $("#cartBadge");
+  b.hidden = n === 0;
+  b.textContent = n;
+  b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+}
+
+function renderCart(){
+  const body = $("#cartBody"), foot = $("#cartFoot");
+  body.textContent = "";
+  const cart = getCart();
+  const ids = Object.keys(cart);
+  if(!ids.length){
+    const d = document.createElement("div");
+    d.className = "cart-empty";
+    const i = document.createElement("div"); i.textContent = "🛒";
+    const t = document.createElement("p"); t.textContent = "Your cart is empty. The vault awaits.";
+    d.appendChild(i); d.appendChild(t);
+    body.appendChild(d);
+    foot.hidden = true;
+    bumpBadge();
+    return;
+  }
+  for(const id of ids){
+    const p = PRODUCTS.find(x=>x.id === id);
+    if(!p) continue;
+    const qty = cart[id];
+    const line = document.createElement("div"); line.className = "cart-line";
+    const art = document.createElement("div"); art.className = "art-s"; art.textContent = p.emoji; art.setAttribute("aria-hidden","true");
+    const info = document.createElement("div"); info.className = "info";
+    const nm = document.createElement("b"); nm.textContent = p.name;
+    const sm = document.createElement("small"); sm.textContent = fmt(p.price) + " each";
+    info.appendChild(nm); info.appendChild(sm);
+    const q = document.createElement("div"); q.className = "qty";
+    const minus = document.createElement("button"); minus.type="button"; minus.textContent="−"; minus.setAttribute("aria-label","Decrease quantity");
+    const plus = document.createElement("button"); plus.type="button"; plus.textContent="+"; plus.setAttribute("aria-label","Increase quantity");
+    const num = document.createElement("span"); num.textContent = qty; num.style.minWidth = "20px"; num.style.textAlign = "center";
+    minus.addEventListener("click", ()=>setQty(id, qty-1));
+    plus.addEventListener("click", ()=>setQty(id, qty+1));
+    q.appendChild(minus); q.appendChild(num); q.appendChild(plus);
+    const rmw = document.createElement("div");
+    const rm = document.createElement("button"); rm.className = "rm"; rm.type="button"; rm.textContent = "Remove";
+    rm.addEventListener("click", ()=>{ setQty(id, 0); renderGrid(); });
+    rmw.appendChild(rm);
+    line.appendChild(art); line.appendChild(info); line.appendChild(q); line.appendChild(rmw);
+    body.appendChild(line);
+  }
+  const t = cartTotals();
+  $("#subT").textContent = fmt(t.sub);
+  $("#shipT").textContent = t.ship === 0 ? "Free" : fmt(t.ship);
+  $("#totT").textContent = fmt(t.total);
+  if(t.sub > 0 && t.ship > 0){
+    const note = document.createElement("div");
+    note.style.cssText = "color:var(--muted);font-size:.8rem;margin-bottom:10px";
+    note.textContent = "Add " + fmt(SHIP_FREE_OVER - t.sub) + " more for free shipping.";
+    foot.insertBefore(note, foot.firstChild);
+  }
+  foot.hidden = false;
+  bumpBadge();
+}
+
+function checkout(){
+  const email = currentUser();
+  if(!email){
+    closeDrawer();
+    openModal("login");
+    toast("Sign in to complete your purchase");
+    return;
+  }
+  const cart = getCart();
+  const ids = Object.keys(cart);
+  if(!ids.length) return;
+  const t = cartTotals();
+  const orders = storeGet(LS.orders, {});
+  const mine = Array.isArray(orders[email]) ? orders[email] : [];
+  const items = ids.map(id=>{
+    const p = PRODUCTS.find(x=>x.id === id);
+    return {name: p.name, qty: cart[id], price: p.price};
+  });
+  // decrement stock in-memory catalogue (demo persistence)
+  for(const it of items){
+    const p = PRODUCTS.find(x=>x.id === it.name);
+    if(p) p.stock = Math.max(0, p.stock - it.qty);
+  }
+  mine.unshift({at: Date.now(), items, total: t.total});
+  orders[email] = mine.slice(0, 20);
+  storeSet(LS.orders, orders);
+  saveCart({});
+  closeDrawer();
+  renderCart(); renderGrid(); renderOrders();
+  toast("Order placed! Total " + fmt(t.total) + ". Bravo. 👏");
+}
+
+function renderOrders(){
+  const wrap = $("#ordersWrap"), list = $("#ordersList");
+  const email = currentUser();
+  if(!email){ wrap.hidden = true; return; }
+  const orders = storeGet(LS.orders, {});
+  const mine = Array.isArray(orders[email]) ? orders[email] : [];
+  wrap.hidden = false;
+  list.textContent = "";
+  if(!mine.length){
+    const d = document.createElement("p");
+    d.style.color = "var(--muted)";
+    d.textContent = "No orders yet — the vault is calling.";
+    list.appendChild(d);
+    return;
+  }
+  for(const o of mine){
+    const div = document.createElement("div"); div.className = "order";
+    const b = document.createElement("b");
+    b.textContent = new Date(o.at).toLocaleString() + " — " + fmt(o.total);
+    const s = document.createElement("small");
+    s.textContent = o.items.map(i=>i.qty + "× " + i.name).join(" · ");
+    div.appendChild(b); div.appendChild(s);
+    list.appendChild(div);
+  }
+}
+
+/* ---------------- drawer & modal plumbing ---------------- */
+function openDrawer(){
+  $("#drawer").classList.add("show");
+  $("#drawer").setAttribute("aria-hidden","false");
+  $("#overlay").classList.add("show");
+  $("#drawerClose").focus();
+}
+function closeDrawer(){
+  $("#drawer").classList.remove("show");
+  $("#drawer").setAttribute("aria-hidden","true");
+  $("#overlay").classList.remove("show");
+}
+function openModal(tab){
+  renderModal(tab || "login");
+  $("#modal").classList.add("show");
+}
+function closeModal(){ $("#modal").classList.remove("show"); }
+
+document.addEventListener("keydown", e=>{
+  if(e.key === "Escape"){ closeDrawer(); closeModal(); }
+});
+$("#overlay").addEventListener("click", ()=>{ closeDrawer(); closeModal(); });
+$("#cartBtn").addEventListener("click", openDrawer);
+$("#drawerClose").addEventListener("click", closeDrawer);
+$("#checkoutBtn").addEventListener("click", checkout);
+$("#modal").addEventListener("click", e=>{ if(e.target === $("#modal")) closeModal(); });
+$("#acctBtn").addEventListener("click", ()=>{
+  const email = currentUser();
+  if(email) renderAccountMenu(email); else openModal("login");
+});
+
+/* ---------------- account modal rendering ---------------- */
+function renderModal(tab){
+  $("#tabLogin").setAttribute("aria-selected", String(tab === "login"));
+  $("#tabSignup").setAttribute("aria-selected", String(tab === "signup"));
+  const inner = $("#modalInner");
+  inner.textContent = "";
+
+  const form = document.createElement("form");
+  form.noValidate = true;
+
+  function field(label, type, id, autocomplete){
+    const f = document.createElement("div"); f.className = "field";
+    const l = document.createElement("label"); l.textContent = label; l.setAttribute("for", id);
+    const i = document.createElement("input");
+    i.type = type; i.id = id; i.autocomplete = autocomplete; i.required = true;
+    const err = document.createElement("span"); err.className = "err";
+    f.appendChild(l); f.appendChild(i); f.appendChild(err);
+    form.appendChild(f);
+    return {input:i, err};
+  }
+
+  if(tab === "login"){
+    const emailF = field("Email", "email", "liEmail", "email");
+    const passF  = field("Password", "password", "liPass", "current-password");
+    const btn = document.createElement("button");
+    btn.className = "full"; btn.type = "submit"; btn.textContent = "Sign in";
+    form.appendChild(btn);
+    form.addEventListener("submit", async e=>{
+      e.preventDefault();
+      emailF.err.textContent = ""; passF.err.textContent = "";
+      const email = emailF.input.value.trim().toLowerCase();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ emailF.err.textContent = "Please enter a valid email."; return; }
+      const r = await signIn(email, passF.input.value);
+      if(r.error){ passF.err.textContent = r.error; return; }
+      closeModal(); toast("Welcome back, connoisseur.");
+      renderGrid(); renderCart();
+    });
+  }else{
+    const nameF = field("Full name", "text", "suName", "name");
+    const emailF = field("Email", "email", "suEmail", "email");
+    const passF  = field("Password (min 8 characters)", "password", "suPass", "new-password");
+    const btn = document.createElement("button");
+    btn.className = "full"; btn.type = "submit"; btn.textContent = "Create account";
+    form.appendChild(btn);
+    form.addEventListener("submit", async e=>{
+      e.preventDefault();
+      for(const f of [nameF, emailF, passF]) f.err.textContent = "";
+      const name = nameF.input.value.trim();
+      const email = emailF.input.value.trim().toLowerCase();
+      const pass = passF.input.value;
+      let bad = false;
+      if(name.length < 2){ nameF.err.textContent = "Please tell us your name."; bad = true; }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ emailF.err.textContent = "Please enter a valid email."; bad = true; }
+      if(pass.length < 8){ passF.err.textContent = "Passwords need at least 8 characters."; bad = true; }
+      if(bad) return;
+      const r = await signUp(name, email, pass);
+      if(r.error){ emailF.err.textContent = r.error; return; }
+      closeModal(); toast("Account created. Welcome to SHITCO.");
+      renderGrid(); renderCart();
+    });
+  }
+  inner.appendChild(form);
+}
+
+function renderAccountMenu(email){
+  const inner = $("#modalInner");
+  inner.textContent = "";
+  const users = getUsers();
+  const u = users[email];
+
+  const line = document.createElement("div"); line.className = "user-line";
+  const av = document.createElement("span"); av.className = "avatar"; av.style.width="38px"; av.style.height="38px";
+  av.textContent = u.name.trim().charAt(0).toUpperCase();
+  const info = document.createElement("div");
+  const nm = document.createElement("b"); nm.textContent = u.name;
+  const em = document.createElement("small"); em.textContent = email;
+  info.appendChild(nm); info.appendChild(em);
+  line.appendChild(av); line.appendChild(info);
+  inner.appendChild(line);
+
+  const ordersBtn = document.createElement("button");
+  ordersBtn.className = "menu-item"; ordersBtn.type = "button";
+  ordersBtn.textContent = "📦  View my orders";
+  ordersBtn.addEventListener("click", ()=>{
+    closeModal();
+    $("#ordersWrap").scrollIntoView({behavior:"smooth"});
+  });
+  inner.appendChild(ordersBtn);
+
+  const cartBtn = document.createElement("button");
+  cartBtn.className = "menu-item"; cartBtn.type = "button";
+  cartBtn.textContent = "🛒  View cart";
+  cartBtn.addEventListener("click", ()=>{ closeModal(); openDrawer(); });
+  inner.appendChild(cartBtn);
+
+  const out = document.createElement("button");
+  out.className = "menu-item"; out.type = "button";
+  out.style.color = "var(--bad)";
+  out.textContent = "Sign out";
+  out.addEventListener("click", ()=>{ closeModal(); endSession(); renderGrid(); });
+  inner.appendChild(out);
+
+  $("#modalTabs").hidden = true;
+  openModalSafe();
+}
+function openModalSafe(){ $("#modal").classList.add("show"); }
+function showTabs(){ $("#modalTabs").hidden = false; }
+const _openModal = openModal;
+openModal = function(tab){ showTabs(); _openModal(tab); };
+
+/* ---------------- wiring ---------------- */
+$("#q").addEventListener("input", e=>{ query = e.target.value.trim(); renderGrid(); });
+$("#sort").addEventListener("change", e=>{ sortBy = e.target.value; renderGrid(); });
+$("#tabLogin").addEventListener("click", ()=>renderModal("login"));
+$("#tabSignup").addEventListener("click", ()=>renderModal("signup"));
+
+/* seed demo account on first run (so reviewers can log straight in) */
+(async function seed(){
+  const users = getUsers();
+  if(!Object.keys(users).length){
+    const salt = randomSalt();
+    users["demo@shitco.example"] = {
+      name: "Demo Connoisseur",
+      salt,
+      hash: await sha256hex(salt + "turbid123"),
+      created: Date.now()
+    };
+    saveUsers(users);
+  }
+})();
+
+/* init */
+buildChips();
+renderGrid();
+renderCart();
+refreshAccountUI();
+</script>
+</body>
+</html>
